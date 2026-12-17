@@ -1,30 +1,6 @@
 import Link from 'next/link'
 import { MobileNavigation } from '@/components/MobileNavigation'
-
-const navigation = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/books', label: 'Books' },
-  { href: '/#growth-letter', label: 'Growth Letter' },
-  { href: '/contact', label: 'Contact' },
-]
-
-const socials = [
-  ['LinkedIn', 'https://www.linkedin.com/in/theolawalealade/'],
-  ['Facebook', 'https://www.facebook.com/theolawalealade'],
-  ['Instagram', 'https://www.instagram.com/theolawalealade/'],
-  ['TikTok', 'https://www.tiktok.com/@theolawalealade'],
-  ['X', 'https://x.com/theolawalealade'],
-  ['YouTube', 'https://www.youtube.com/@theolawalealade'],
-]
-
-export function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" className="h-5 w-5" fill="none" viewBox="0 0 24 24">
-      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
-    </svg>
-  )
-}
+import { navigation, socials } from '@/lib/site-content'
 
 export function SiteHeader() {
   return (
@@ -65,7 +41,7 @@ export function SiteFooter() {
             ))}
           </nav>
           <div className="grid content-start gap-3">
-            {socials.map(([label, href]) => (
+            {socials.map(({ label, href }) => (
               <a
                 className="text-white/75 hover:text-white"
                 href={href}

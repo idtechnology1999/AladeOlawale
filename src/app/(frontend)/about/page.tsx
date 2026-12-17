@@ -1,7 +1,8 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { NewsletterSection } from '@/components/NewsletterSection'
-import { ArrowIcon, PageHero } from '@/components/SiteChrome'
+import { PageHero } from '@/components/SiteChrome'
+import { ArrowIcon } from '@/components/ui/ArrowIcon'
+import { ButtonLink } from '@/components/ui/ButtonLink'
 
 export default function AboutPage() {
   return (
@@ -43,9 +44,9 @@ export default function AboutPage() {
             <p className="mt-8 text-2xl font-semibold leading-relaxed">
               My work is about creating opportunities for people to learn, grow, and move forward.
             </p>
-            <Link className="button-primary mt-10 self-start" href="/contact">
+            <ButtonLink className="mt-10 self-start" href="/contact">
               LET&apos;S TALK <ArrowIcon />
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       </section>

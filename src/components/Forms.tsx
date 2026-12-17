@@ -1,9 +1,74 @@
 'use client'
 
 import { useActionState } from 'react'
-import { sendContactMessage, subscribeToGrowthLetter, type FormState } from '@/actions/forms'
+
+type FormState = {
+  success: boolean
+  message: string
+  errors?: {
+    name?: string
+    email?: string
+    message?: string
+  }
+}
 
 const initialState: FormState = { success: false, message: '' }
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const readText = (formData: FormData, key: string) => {
+  const value = formData.get(key)
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+const validateName = (name: string) =>
+  name.length < 2 || name.length > 100 ? 'Enter your name.' : undefined
+
+const validateEmail = (email: string) =>
+  emailPattern.test(email) ? undefined : 'Enter a valid email address.'
+
+async function subscribeToGrowthLetter(
+  _previousState: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const name = readText(formData, 'name')
+  const email = readText(formData, 'email').toLowerCase()
+  const errors: FormState['errors'] = {}
+
+  const nameError = validateName(name)
+  const emailError = validateEmail(email)
+  if (nameError) errors.name = nameError
+  if (emailError) errors.email = emailError
+
+  if (Object.keys(errors).length) {
+    return { success: false, message: 'Please check your details.', errors }
+  }
+
+  return { success: true, message: 'Thanks — this demo form does not send data yet.' }
+}
+
+async function sendContactMessage(
+  _previousState: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const name = readText(formData, 'name')
+  const email = readText(formData, 'email').toLowerCase()
+  const message = readText(formData, 'message')
+  const errors: FormState['errors'] = {}
+
+  const nameError = validateName(name)
+  const emailError = validateEmail(email)
+  if (nameError) errors.name = nameError
+  if (emailError) errors.email = emailError
+  if (message.length < 10 || message.length > 5000) {
+    errors.message = 'Enter a message of at least 10 characters.'
+  }
+
+  if (Object.keys(errors).length) {
+    return { success: false, message: 'Please check your details.', errors }
+  }
+
+  return { success: true, message: 'Thanks — this demo form does not send data yet.' }
+}
 
 function SubmitButton({ pending, children }: { pending: boolean; children: React.ReactNode }) {
   return (
@@ -43,7 +108,6 @@ export function GrowthLetterForm() {
         />
         {state.errors?.email && <p className="field-error">{state.errors.email}</p>}
       </div>
-      <input aria-hidden="true" className="absolute -left-[9999px]" name="website" tabIndex={-1} />
       <SubmitButton pending={pending}>SUBSCRIBE</SubmitButton>
       {state.message && (
         <p
@@ -90,7 +154,6 @@ export function ContactForm() {
         />
         {state.errors?.message && <p className="field-error">{state.errors.message}</p>}
       </div>
-      <input aria-hidden="true" className="absolute -left-[9999px]" name="website" tabIndex={-1} />
       <div>
         <SubmitButton pending={pending}>SEND MESSAGE</SubmitButton>
       </div>
